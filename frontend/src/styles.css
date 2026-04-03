@@ -1,0 +1,617 @@
+:root {
+  color-scheme: light;
+  --navy-950: #00153f;
+  --navy-900: #002d72;
+  --navy-800: #1d4fa5;
+  --blue-100: #eef5ff;
+  --blue-200: #d8e8ff;
+  --blue-300: #9ec3ff;
+  --white: #ffffff;
+  --ink: #10213f;
+  --slate-700: #41506d;
+  --slate-500: #73809a;
+  --line: rgba(0, 45, 114, 0.12);
+  --line-strong: rgba(0, 45, 114, 0.22);
+  --shadow: 0 28px 70px rgba(0, 34, 92, 0.14);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(102, 166, 255, 0.2), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(0, 45, 114, 0.1), transparent 22%),
+    linear-gradient(180deg, #f7fbff 0%, #edf4ff 50%, #ffffff 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.hero {
+  padding: 30px clamp(20px, 4vw, 56px) 54px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(0, 45, 114, 0.15), rgba(120, 176, 255, 0.08));
+}
+
+.hero::before {
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  top: -150px;
+}
+
+.hero::after {
+  width: 260px;
+  height: 260px;
+  left: -50px;
+  bottom: 20px;
+}
+
+.topbar,
+.hero-grid,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.brand-lockup,
+.nav-actions,
+.hero-actions,
+.filter-row,
+.status-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand-lockup {
+  align-items: center;
+}
+
+.brand-pill,
+.top-link,
+.contact-card,
+.metric-card,
+.timeline-card,
+.glass-panel,
+.partner-panel,
+.contact-form,
+.login-card,
+.dashboard-shell,
+.dashboard-metric,
+.mattress-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.brand-pill,
+.top-link,
+.filter-chip,
+.status-button,
+.ghost-button {
+  border-radius: 999px;
+}
+
+.brand-pill {
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.brand-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.top-link {
+  padding: 12px 18px;
+  font-weight: 700;
+}
+
+.top-link.solid,
+.primary-button {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+}
+
+.hero-grid,
+.split-section,
+.contact-section,
+.portal-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.85fr);
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--navy-800);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+
+.hero h1,
+.section-heading h2,
+.glass-panel h2,
+.partner-panel h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  line-height: 0.98;
+  font-size: clamp(3rem, 7vw, 5.6rem);
+}
+
+.hero-text,
+.section-heading p,
+.timeline-card p,
+.benefit-item p,
+.faq-item p,
+.form-status,
+.hero-note,
+.dashboard-subtitle,
+.mattress-notes {
+  color: var(--slate-700);
+  line-height: 1.65;
+}
+
+.hero-text {
+  max-width: 62ch;
+  font-size: 1.08rem;
+  margin-top: 18px;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.filter-chip,
+.status-button {
+  border: 1px solid transparent;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 800;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  cursor: pointer;
+}
+
+.secondary-button,
+.ghost-button,
+.filter-chip,
+.status-button {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.ghost-button:hover,
+.filter-chip:hover,
+.status-button:hover,
+.top-link:hover {
+  transform: translateY(-2px);
+}
+
+.hero-card,
+.impact-panel,
+.glass-panel,
+.partner-panel,
+.contact-form,
+.login-card,
+.dashboard-shell {
+  border-radius: var(--radius-xl);
+  padding: 28px;
+}
+
+.hero-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+}
+
+.stat-highlight {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat-highlight strong,
+.metric-card strong,
+.dashboard-metric strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.stat-highlight strong {
+  margin-top: 8px;
+  font-size: 1.9rem;
+  line-height: 1.08;
+}
+
+.stat-label,
+.timeline-index,
+.mattress-id {
+  color: var(--navy-800);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.route-diagram {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.route-stop {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--blue-100), rgba(255, 255, 255, 0.96));
+  font-weight: 700;
+}
+
+.route-line {
+  width: 2px;
+  height: 34px;
+  margin-left: 22px;
+  background: linear-gradient(var(--navy-800), rgba(0, 45, 114, 0.14));
+}
+
+main {
+  padding: 0 clamp(20px, 4vw, 56px) 72px;
+}
+
+.impact-panel,
+.journey-section,
+.split-section,
+.contact-section,
+.portal-section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.section-heading.narrow {
+  max-width: 60rem;
+}
+
+.section-heading h2,
+.glass-panel h2,
+.partner-panel h2 {
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  line-height: 1;
+}
+
+.metrics-grid,
+.timeline,
+.benefit-list,
+.faq-list,
+.dashboard-metrics,
+.mattress-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.metrics-grid,
+.timeline,
+.dashboard-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-card,
+.dashboard-metric {
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.metric-card strong,
+.dashboard-metric strong {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.timeline-card {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.timeline-card h3,
+.benefit-item h3,
+.mattress-card h4 {
+  margin: 12px 0 10px;
+  font-size: 1.18rem;
+}
+
+.split-section,
+.contact-section,
+.portal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.benefit-list,
+.faq-list {
+  margin-top: 24px;
+}
+
+.benefit-item,
+.faq-item {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.benefit-item {
+  background: linear-gradient(135deg, var(--blue-100), rgba(255, 255, 255, 0.94));
+  border: 1px solid rgba(0, 45, 114, 0.08);
+}
+
+.partner-panel {
+  color: var(--white);
+  background: linear-gradient(145deg, rgba(0, 45, 114, 0.98), rgba(29, 79, 165, 0.92));
+}
+
+.partner-panel .eyebrow,
+.partner-panel p,
+.partner-panel strong {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.faq-item {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.faq-item p {
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.contact-card {
+  display: grid;
+  gap: 6px;
+  max-width: 26rem;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.contact-form,
+.login-card {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-form label,
+.login-card label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.contact-form input,
+.login-card input,
+.search-input {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+}
+
+.contact-form input:focus,
+.login-card input:focus,
+.search-input:focus {
+  outline: 2px solid rgba(31, 79, 165, 0.18);
+  border-color: var(--navy-800);
+}
+
+.submit-button {
+  width: 100%;
+}
+
+.portal-section .section-heading {
+  margin-bottom: 22px;
+}
+
+.login-header,
+.dashboard-topbar,
+.mattress-card-top,
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.accent-card {
+  background: linear-gradient(160deg, rgba(0, 45, 114, 0.96), rgba(29, 79, 165, 0.86));
+  color: var(--white);
+}
+
+.accent-card p,
+.accent-card span,
+.accent-card strong {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.dashboard-shell {
+  display: grid;
+  gap: 22px;
+}
+
+.dashboard-subtitle,
+.mattress-notes {
+  margin: 0;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+}
+
+.search-input {
+  max-width: 28rem;
+}
+
+.filter-chip.active,
+.status-button.selected {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+  border-color: transparent;
+}
+
+.mattress-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mattress-card {
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.mattress-card h4 {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  color: var(--slate-700);
+  font-size: 0.94rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.status-approved {
+  background: rgba(34, 197, 94, 0.14);
+  color: #176534;
+}
+
+.status-refurbish {
+  background: rgba(245, 158, 11, 0.16);
+  color: #9a5c00;
+}
+
+.status-recycle {
+  background: rgba(239, 68, 68, 0.14);
+  color: #9d1c1c;
+}
+
+.status-quarantine {
+  background: rgba(99, 102, 241, 0.14);
+  color: #3730a3;
+}
+
+.logout-button {
+  min-width: 120px;
+}
+
+@media (max-width: 1100px) {
+  .hero-grid,
+  .contact-section,
+  .portal-grid,
+  .split-section,
+  .dashboard-metrics,
+  .metrics-grid,
+  .timeline,
+  .mattress-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-grid,
+  .contact-section,
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .login-header,
+  .dashboard-topbar,
+  .toolbar,
+  .mattress-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metrics-grid,
+  .timeline,
+  .split-section,
+  .dashboard-metrics,
+  .mattress-grid,
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-bottom: 48px;
+  }
+}
